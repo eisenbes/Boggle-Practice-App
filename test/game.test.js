@@ -48,6 +48,13 @@ test("words score the sum of their Scrabble letter values", () => {
   assert.strictEqual(Boggle.total(["cat", "quiet"]), 18);
 });
 
+test("the word list is everyday English", () => {
+  const list = new Set(words);
+  for (const word of ["cat", "quiet", "senator", "color", "colour"]) assert.ok(list.has(word), word);
+  for (const word of ["kheth", "nidi", "edhs", "lithias", "tewed"]) assert.ok(!list.has(word), word);
+  assert.ok(words.every((word) => /^[a-z]{3,17}$/.test(word)));
+});
+
 test("solve agrees with an exhaustive walk of the board", () => {
   const dictionary = new Set(words), prefixes = new Set();
   for (const w of words) for (let i = 1; i <= w.length; i++) prefixes.add(w.slice(0, i));
