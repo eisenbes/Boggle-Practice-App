@@ -1,6 +1,6 @@
 # Boggle Practice App
 
-A solo Boggle game for practice. You get a shaken 4×4 board and 3 minutes. When the round ends, the app lists every word you missed and shows you where each one was.
+A solo Boggle game for practice. You get a shaken 4×4 board and a round of 2, 2½ or 3 minutes. When the round ends, the app lists every word you missed and shows you where each one was.
 
 ## Play
 

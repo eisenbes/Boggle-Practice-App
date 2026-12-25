@@ -1,5 +1,5 @@
 (function () {
-  const ROUND_MS = 3 * 60 * 1000;
+  const LENGTH_KEY = "boggle-round-seconds";
   const $ = (id) => document.getElementById(id);
   const dictionary = new Set(BOGGLE_WORDS);
 
@@ -24,6 +24,34 @@
     return tile;
   });
 
+  // ---- Round length ----
+
+  const lengths = [...document.getElementsByName("length")];
+
+  function roundSeconds() {
+    return Number(lengths.find((option) => option.checked).value);
+  }
+
+  // Storage can be unavailable; then the choice just isn't remembered.
+  function restoreLength() {
+    try {
+      const saved = localStorage.getItem(LENGTH_KEY);
+      const option = lengths.find((o) => o.value === saved);
+      if (option) option.checked = true;
+    } catch {}
+    showTime(roundSeconds());
+  }
+
+  function chooseLength() {
+    try { localStorage.setItem(LENGTH_KEY, roundSeconds()); } catch {}
+    showTime(roundSeconds());
+  }
+
+  function showTime(seconds) {
+    $("time").textContent = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+    $("time").classList.toggle("low", seconds <= 15);
+  }
+
   // ---- Round ----
 
   function start() {
@@ -36,11 +64,11 @@
     });
     setEntry("");
     say("");
-    $("help").hidden = $("results").hidden = $("start").hidden = true;
+    $("help").hidden = $("length").hidden = $("results").hidden = $("start").hidden = true;
     $("found").hidden = $("submit").hidden = $("clear").hidden = $("end").hidden = false;
     document.activeElement.blur();
     renderFound();
-    deadline = Date.now() + ROUND_MS;
+    deadline = Date.now() + roundSeconds() * 1000;
     clearInterval(ticker);
     ticker = setInterval(tick, 200);
     tick();
@@ -48,8 +76,7 @@
 
   function tick() {
     const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-    $("time").textContent = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
-    $("time").classList.toggle("low", seconds <= 15);
+    showTime(seconds);
     if (seconds === 0) finish("Time's up!");
   }
 
@@ -61,7 +88,7 @@
     setEntry("");
     say(message);
     $("submit").hidden = $("clear").hidden = $("end").hidden = true;
-    $("start").hidden = $("results").hidden = false;
+    $("start").hidden = $("length").hidden = $("results").hidden = false;
     $("start").textContent = "New round";
     renderFound();
     renderResults();
@@ -221,8 +248,11 @@
     event.preventDefault();
   });
 
+  lengths.forEach((option) => option.addEventListener("change", chooseLength));
   $("start").addEventListener("click", start);
   $("submit").addEventListener("click", submit);
   $("clear").addEventListener("click", () => setEntry(""));
   $("end").addEventListener("click", () => finish("Round ended."));
+
+  restoreLength();
 })();

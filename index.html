@@ -24,6 +24,12 @@
       </div>
       <p id="word" aria-label="Current word"></p>
       <p id="message" role="status"></p>
+      <fieldset id="length">
+        <legend>Round length</legend>
+        <label><input type="radio" name="length" value="120"><span>2:00</span></label>
+        <label><input type="radio" name="length" value="150"><span>2:30</span></label>
+        <label><input type="radio" name="length" value="180" checked><span>3:00</span></label>
+      </fieldset>
       <div class="controls">
         <button id="start" class="primary">Start round</button>
         <button id="submit" class="primary" hidden>Enter word</button>
@@ -35,7 +41,7 @@
     <section class="words" aria-label="Words">
       <div id="help">
         <h2>How to play</h2>
-        <p>Find as many words as you can in 3 minutes. Each letter must touch the next, and you can use each tile only once in a word.</p>
+        <p>Find as many words as you can before time runs out. Each letter must touch the next, and you can use each tile only once in a word.</p>
         <p>Type a word and press Enter, drag across the tiles, or tap them one at a time.</p>
         <table>
           <thead><tr><th>Letters</th><th>Points</th></tr></thead>
