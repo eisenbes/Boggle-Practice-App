@@ -23,6 +23,7 @@ There are two ways to enter a word:
 - `game.js`: dice, word finding and scoring
 - `app.js`: the timer, input and results
 - `words.js`: about 76,000 everyday English words, taken from the public-domain ENABLE list and kept only if the [SCOWL](http://wordlist.aspell.net/) dictionary also has them at size 60 or below
+- `new-words.js`: newer words, such as "email" and "selfie". Add your own here
 - `words-copyright.txt`: credits and license for SCOWL
 
 Run the tests with `node --test` (Node 20 or later).

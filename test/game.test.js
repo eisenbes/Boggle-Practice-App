@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert");
 const Boggle = require("../game.js");
 const words = require("../words.js");
+const newWords = require("../new-words.js");
 
 const board = "c a t s  r e d o  qu i n g  z u e t".split(/\s+/);
 
@@ -53,6 +54,15 @@ test("the word list is everyday English", () => {
   for (const word of ["cat", "quiet", "senator", "color", "colour"]) assert.ok(list.has(word), word);
   for (const word of ["kheth", "nidi", "edhs", "lithias", "tewed"]) assert.ok(!list.has(word), word);
   assert.ok(words.every((word) => /^[a-z]{3,17}$/.test(word)));
+});
+
+test("the added words are usable and not already listed", () => {
+  const list = new Set(words);
+  for (const word of newWords) {
+    assert.match(word, /^[a-z]{3,17}$/);
+    assert.ok(!list.has(word), `${word} is already in words.js`);
+  }
+  assert.strictEqual(new Set(newWords).size, newWords.length);
 });
 
 test("solve agrees with an exhaustive walk of the board", () => {

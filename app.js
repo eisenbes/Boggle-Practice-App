@@ -1,7 +1,7 @@
 (function () {
   const LENGTH_KEY = "boggle-round-seconds";
   const $ = (id) => document.getElementById(id);
-  const dictionary = new Set(BOGGLE_WORDS);
+  const dictionary = new Set([...BOGGLE_WORDS, ...BOGGLE_NEW_WORDS]);
 
   let board = [];
   let phase = "ready"; // ready, playing, done
@@ -238,7 +238,7 @@
   }
 
   function renderResults() {
-    const all = Boggle.solve(board, BOGGLE_WORDS);
+    const all = Boggle.solve(board, [...dictionary]);
     const missed = all.filter((word) => !found.includes(word));
     $("summary").textContent =
       `You found ${found.length} of ${all.length} words, for ${Boggle.total(found)} of ${Boggle.total(all)} points.`;
