@@ -73,9 +73,10 @@ var Boggle = (function () {
       .sort((a, b) => b.length - a.length || (a < b ? -1 : 1));
   }
 
-  // The sum of the letter values. Also gives a tile's value: "qu" is Q plus U.
+  // The sum of the letter values, for a word or a tile. "Qu" is one tile worth
+  // the Q alone, so its U adds nothing.
   function score(letters) {
-    return [...letters].reduce((sum, letter) => sum + LETTER_VALUES[letter], 0);
+    return [...letters.replaceAll("qu", "q")].reduce((sum, letter) => sum + LETTER_VALUES[letter], 0);
   }
 
   function total(words) {

@@ -16,7 +16,7 @@ There are two ways to enter a word:
 - Each letter must touch the next one horizontally, vertically or diagonally.
 - A tile can be used only once in a word.
 - Words need at least 3 letters. "Qu" is one tile but counts as two letters.
-- A word scores the total of its Scrabble letter values, with no bonuses for length or position. "Qu" is worth 11.
+- A word scores the total of its Scrabble letter values, with no bonuses for length or position. "Qu" is worth 10.
 
 ## Files
 
