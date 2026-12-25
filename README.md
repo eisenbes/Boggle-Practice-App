@@ -1,0 +1,24 @@
+# Boggle Practice App
+
+A solo Boggle game for practice. You get a shaken 4×4 board and 3 minutes. When the round ends, the app lists every word you missed and shows you where each one was.
+
+## Play
+
+Download the repository and open `index.html` in a browser. There is nothing to install.
+
+Type a word and press Enter, drag across the tiles, or tap them one at a time and choose **Enter word**. Backspace removes a letter and Esc clears the word.
+
+## Rules
+
+- Each letter must touch the next one horizontally, vertically or diagonally.
+- A tile can be used only once in a word.
+- Words need at least 3 letters. "Qu" is one tile but counts as two letters.
+- Points: 3–4 letters 1, 5 letters 2, 6 letters 3, 7 letters 5, 8 or more 11.
+
+## Files
+
+- `game.js`: dice, word finding and scoring
+- `app.js`: the timer, input and results
+- `words.js`: the ENABLE word list, which is in the public domain
+
+Run the tests with `node --test` (Node 20 or later).
