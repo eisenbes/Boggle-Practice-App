@@ -3,6 +3,10 @@ var Boggle = (function () {
   const SIZE = 4;
   const MIN_LENGTH = 3;
 
+  // The fewest words a board may hold. Raise it for easier boards. An unscreened
+  // shake typically has about 57.
+  const MIN_WORDS = 80;
+
   // The 16 dice of the modern (1987 onwards) 4x4 set. Q is always "Qu".
   const DICE = [
     "AAEEGN", "ABBJOO", "ACHOPS", "AFFKPS",
@@ -37,6 +41,26 @@ var Boggle = (function () {
       const face = die[Math.floor(random() * die.length)].toLowerCase();
       return face === "q" ? "qu" : face;
     });
+  }
+
+  // No letter piles up, no letter sits next to itself, and there are enough
+  // vowels to work with but not a flood of them.
+  function isBalanced(board) {
+    const counts = {};
+    for (const face of board) counts[face] = (counts[face] || 0) + 1;
+    const vowels = board.filter((face) => "aeiou".includes(face)).length;
+    return Object.keys(counts).every((face) => counts[face] <= (face === "e" ? 3 : 2))
+      && vowels >= 5 && vowels <= 7
+      && board.every((face, tile) => NEIGHBORS[tile].every((n) => board[n] !== face));
+  }
+
+  // Shake until the board is balanced and has plenty of words. That takes about
+  // 45 shakes, nearly all rejected by the quick balance check.
+  function rollPlayable(words, random = Math.random) {
+    let board;
+    do board = roll(random);
+    while (!isBalanced(board) || solve(board, words).length < MIN_WORDS);
+    return board;
   }
 
   // The tiles that spell `word` (each used once, each touching the next), or null.
@@ -83,7 +107,7 @@ var Boggle = (function () {
     return words.reduce((sum, word) => sum + score(word), 0);
   }
 
-  return { SIZE, MIN_LENGTH, DICE, LETTER_VALUES, NEIGHBORS, roll, findPath, solve, score, total };
+  return { SIZE, MIN_LENGTH, MIN_WORDS, DICE, LETTER_VALUES, NEIGHBORS, roll, isBalanced, rollPlayable, findPath, solve, score, total };
 })();
 
 if (typeof module !== "undefined") module.exports = Boggle;

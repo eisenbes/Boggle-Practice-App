@@ -23,6 +23,21 @@ test("roll uses every die once", () => {
   }
 });
 
+test("playable boards are balanced and have plenty of words", () => {
+  const all = [...words, ...newWords];
+  assert.ok(!Boggle.isBalanced("e e t s e e a r o n i l d u g c".split(" "))); // cluster of Es
+  assert.ok(!Boggle.isBalanced("t e e s a r o n i l d u g c h m".split(" "))); // Es touching
+  assert.ok(!Boggle.isBalanced("t r s n b c d f g h k l a e i o".split(" "))); // too few vowels
+  for (let n = 0; n < 40; n++) {
+    const b = Boggle.rollPlayable(all);
+    const most = Math.max(...b.filter((f) => f !== "e").map((f) => b.filter((g) => g === f).length));
+    assert.ok(most <= 2);
+    assert.ok(b.filter((f) => f === "e").length <= 3);
+    b.forEach((f, i) => Boggle.NEIGHBORS[i].forEach((j) => assert.notStrictEqual(b[j], f)));
+    assert.ok(Boggle.solve(b, all).length >= 80);
+  }
+});
+
 test("paths touch, diagonals included, and never reuse a tile", () => {
   assert.deepStrictEqual(Boggle.findPath(board, "cat"), [0, 1, 2]);
   assert.strictEqual(Boggle.findPath(board, "ceg"), null);

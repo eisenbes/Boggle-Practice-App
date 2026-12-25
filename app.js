@@ -51,7 +51,7 @@
   // ---- Round ----
 
   function start() {
-    board = Boggle.roll();
+    board = Boggle.rollPlayable([...dictionary]);
     phase = "playing";
     $("tray").classList.add("playing");
     found = [];

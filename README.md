@@ -18,6 +18,17 @@ There are two ways to enter a word:
 - Words need at least 3 letters. "Qu" is one tile but counts as two letters.
 - A word scores the total of its Scrabble letter values, with no bonuses for length or position. "Qu" is worth 10.
 
+## Boards
+
+The game shakes the 16 standard Boggle dice, then skips boards that would be no fun. Every board you get has:
+
+- at least 80 words
+- 5 to 7 vowels
+- at most 3 Es, and at most 2 of any other letter
+- no two matching letters touching
+
+To make boards easier or harder, change `MIN_WORDS` in `game.js`.
+
 ## Files
 
 - `game.js`: dice, word finding and scoring
