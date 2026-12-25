@@ -73,6 +73,7 @@ p { margin: 0 0 12px; }
   transition: background-color .14s ease-out, transform .18s cubic-bezier(.3, 1.6, .6, 1);
 }
 .tile .letter { position: relative; z-index: 2; }
+.tile .value { position: absolute; z-index: 2; right: 14%; bottom: 11%; font-size: .36em; font-weight: 600; }
 .tile.on { color: var(--accent-text); }
 .tile.on .face { background: var(--accent); transform: scale(1.05); }
 .tray.good .tile.on .face { background: #63c98d; }
@@ -122,4 +123,5 @@ th, td { padding: 4px 28px 4px 0; text-align: left; border-bottom: 1px solid var
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .chips button { padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text); }
 .chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.chips small { margin-left: 2px; font-size: .75rem; opacity: .75; }
 .chips .empty { color: var(--muted); }

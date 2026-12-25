@@ -11,6 +11,12 @@ var Boggle = (function () {
     "EIOSST", "ELRTTY", "HIMNQU", "HLNNRZ",
   ];
 
+  // Scrabble letter values.
+  const LETTER_VALUES = {
+    a: 1, b: 3, c: 3, d: 2, e: 1, f: 4, g: 2, h: 4, i: 1, j: 8, k: 5, l: 1, m: 3,
+    n: 1, o: 1, p: 3, q: 10, r: 1, s: 1, t: 1, u: 1, v: 4, w: 4, x: 8, y: 4, z: 10,
+  };
+
   // NEIGHBORS[i] lists the tiles that touch tile i, diagonals included.
   const NEIGHBORS = Array.from({ length: SIZE * SIZE }, (_, i) => {
     const row = Math.floor(i / SIZE), col = i % SIZE, result = [];
@@ -67,22 +73,16 @@ var Boggle = (function () {
       .sort((a, b) => b.length - a.length || (a < b ? -1 : 1));
   }
 
-  // "Qu" counts as two letters.
-  function score(word) {
-    const n = word.length;
-    if (n < MIN_LENGTH) return 0;
-    if (n <= 4) return 1;
-    if (n === 5) return 2;
-    if (n === 6) return 3;
-    if (n === 7) return 5;
-    return 11;
+  // The sum of the letter values. Also gives a tile's value: "qu" is Q plus U.
+  function score(letters) {
+    return [...letters].reduce((sum, letter) => sum + LETTER_VALUES[letter], 0);
   }
 
   function total(words) {
     return words.reduce((sum, word) => sum + score(word), 0);
   }
 
-  return { SIZE, MIN_LENGTH, DICE, NEIGHBORS, roll, findPath, solve, score, total };
+  return { SIZE, MIN_LENGTH, DICE, LETTER_VALUES, NEIGHBORS, roll, findPath, solve, score, total };
 })();
 
 if (typeof module !== "undefined") module.exports = Boggle;

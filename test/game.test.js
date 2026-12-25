@@ -35,14 +35,17 @@ test("Qu is one tile and two letters", () => {
   assert.strictEqual(Boggle.findPath(board, "quit"), null);
   assert.deepStrictEqual(Boggle.findPath(board, "quin"), [8, 9, 10]);
   assert.strictEqual(Boggle.findPath(board, "q"), null);
-  assert.strictEqual(Boggle.score("quiet"), 2);
+  assert.strictEqual(Boggle.score("qu"), 11);
 });
 
-test("scores follow the official table", () => {
-  assert.deepStrictEqual(
-    [2, 3, 4, 5, 6, 7, 8, 12].map((n) => Boggle.score("a".repeat(n))),
-    [0, 1, 1, 2, 3, 5, 11, 11]);
-  assert.strictEqual(Boggle.total(["cat", "crate"]), 3);
+test("words score the sum of their Scrabble letter values", () => {
+  const groups = { 1: "aeilnorstu", 2: "dg", 3: "bcmp", 4: "fhvwy", 5: "k", 8: "jx", 10: "qz" };
+  for (const [value, letters] of Object.entries(groups))
+    for (const letter of letters) assert.strictEqual(Boggle.score(letter), Number(value), letter);
+  assert.strictEqual(Object.values(groups).join("").length, 26);
+  assert.strictEqual(Boggle.score("quiet"), 14);
+  assert.strictEqual(Boggle.score("jazzy"), 33);
+  assert.strictEqual(Boggle.total(["cat", "quiet"]), 19);
 });
 
 test("solve agrees with an exhaustive walk of the board", () => {

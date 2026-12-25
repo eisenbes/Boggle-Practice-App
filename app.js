@@ -15,7 +15,7 @@
   const tiles = Array.from({ length: Boggle.SIZE * Boggle.SIZE }, () => {
     const tile = document.createElement("div");
     tile.className = "tile";
-    tile.innerHTML = '<span class="face"></span><span class="letter"></span>';
+    tile.innerHTML = '<span class="face"></span><span class="letter"></span><span class="value"></span>';
     $("board").append(tile);
     return tile;
   });
@@ -56,7 +56,8 @@
     $("tray").classList.add("playing");
     found = [];
     tiles.forEach((tile, i) => {
-      tile.lastElementChild.textContent = board[i][0].toUpperCase() + board[i].slice(1);
+      tile.querySelector(".letter").textContent = board[i][0].toUpperCase() + board[i].slice(1);
+      tile.querySelector(".value").textContent = Boggle.score(board[i]);
     });
     setEntry("");
     say("");
@@ -209,7 +210,9 @@
       const item = document.createElement("li");
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = word;
+      const points = document.createElement("small");
+      points.textContent = Boggle.score(word);
+      button.append(word, " ", points);
       button.disabled = phase !== "done";
       button.addEventListener("click", () => {
         document.querySelectorAll('.chips [aria-pressed="true"]')
