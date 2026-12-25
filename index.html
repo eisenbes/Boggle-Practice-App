@@ -18,9 +18,9 @@
     </header>
 
     <section class="play" aria-label="Board">
-      <div class="tray">
+      <div class="tray" id="tray">
         <div id="board"></div>
-        <svg id="trace" viewBox="0 0 400 400" aria-hidden="true"><polyline points=""></polyline></svg>
+        <svg id="trace" viewBox="0 0 400 400" aria-hidden="true"><polyline points=""></polyline><circle r="13"></circle></svg>
       </div>
       <p id="word" aria-label="Current word"></p>
       <p id="message" role="status"></p>
@@ -32,8 +32,6 @@
       </fieldset>
       <div class="controls">
         <button id="start" class="primary">Start round</button>
-        <button id="submit" class="primary" hidden>Enter word</button>
-        <button id="clear" hidden>Clear</button>
         <button id="end" hidden>End round</button>
       </div>
     </section>
@@ -42,7 +40,7 @@
       <div id="help">
         <h2>How to play</h2>
         <p>Find as many words as you can before time runs out. Each letter must touch the next, and you can use each tile only once in a word.</p>
-        <p>Type a word and press Enter, drag across the tiles, or tap them one at a time.</p>
+        <p>Type a word and press Enter, or hold the mouse button and drag from letter to letter, then let go. Drag back a letter to undo it.</p>
         <table>
           <thead><tr><th>Letters</th><th>Points</th></tr></thead>
           <tbody>

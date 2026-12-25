@@ -58,20 +58,40 @@ p { margin: 0 0 12px; }
 #board { display: grid; grid-template-columns: repeat(4, 1fr); touch-action: none; user-select: none; -webkit-user-select: none; }
 .tile {
   aspect-ratio: 1;
-  margin: 5px;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  background: var(--tile);
+  position: relative;
+  display: grid;
+  place-items: center;
   color: var(--tile-text);
   font: 700 clamp(1.7rem, 9vw, 2.6rem)/1 system-ui, sans-serif;
-  touch-action: none;
-  -webkit-tap-highlight-color: transparent;
 }
-.tile:disabled { color: var(--tile-text); opacity: 1; }
-.tile.on { background: var(--accent); color: var(--accent-text); }
-#trace { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); pointer-events: none; }
-#trace polyline { fill: none; stroke: #a34d00; stroke-opacity: .45; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+/* The trace runs above the tile faces and below the letters. */
+.tile .face {
+  position: absolute;
+  inset: 5px;
+  border-radius: 12px;
+  background: var(--tile);
+  transition: background-color .14s ease-out, transform .18s cubic-bezier(.3, 1.6, .6, 1);
+}
+.tile .letter { position: relative; z-index: 2; }
+.tile.on { color: var(--accent-text); }
+.tile.on .face { background: var(--accent); transform: scale(1.05); }
+.tray.good .tile.on .face { background: #63c98d; }
+.tray.bad .tile.on .face { background: #ec8a7e; }
+.playing #board { cursor: pointer; }
+
+#trace { position: absolute; z-index: 1; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); overflow: visible; pointer-events: none; }
+#trace polyline { fill: none; stroke: #c25e00; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+#trace circle { fill: #fff; stroke: #c25e00; stroke-width: 6; visibility: hidden; }
+.tray.good #trace polyline { stroke: #1c7443; }
+.tray.bad #trace polyline { stroke: #b3372b; }
+
+/* While dragging, the circle on the board stands in for the cursor. */
+.dragging, .dragging * { cursor: none !important; user-select: none; -webkit-user-select: none; }
+.dragging #trace circle { visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile .face { transition: none; }
+}
 
 #word { min-height: 2.4rem; margin: 14px 0 0; text-align: center; font-size: 1.6rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; overflow-wrap: anywhere; }
 #word.off { color: var(--bad); }

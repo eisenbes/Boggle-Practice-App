@@ -4,9 +4,12 @@ A solo Boggle game for practice. You get a shaken 4×4 board and a round of 2, 2
 
 ## Play
 
-Download the repository and open `index.html` in a browser. There is nothing to install.
+**[Play it in your browser](https://eisenbes.github.io/Boggle-Practice-App/)**. There is nothing to download or install.
 
-Type a word and press Enter, drag across the tiles, or tap them one at a time and choose **Enter word**. Backspace removes a letter and Esc clears the word.
+There are two ways to enter a word:
+
+- **Type it** and press Enter. Backspace removes a letter and Esc clears the word.
+- **Drag** from letter to letter and let go. The cursor stays on the board until you do. Drag back a letter to undo it, or press Esc to cancel.
 
 ## Rules
 
