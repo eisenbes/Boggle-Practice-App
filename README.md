@@ -22,12 +22,12 @@ There are two ways to enter a word:
 
 The game shakes the 16 standard Boggle dice, then skips boards that would be no fun. Every board you get has:
 
-- at least 80 words
+- 80 to 150 words, with at least one of 7 letters or more
 - 5 to 7 vowels
 - at most 3 Es, and at most 2 of any other letter
-- no two matching letters touching
+- at most 2 pairs of matching letters touching, never three in a row, and only letters that English words often double (so EE or LL, but not UU)
 
-To make boards easier or harder, change `MIN_WORDS` in `game.js`.
+To make boards easier or harder, change `MIN_WORDS` and `MAX_WORDS` in `game.js`.
 
 ## Files
 

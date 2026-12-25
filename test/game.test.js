@@ -25,16 +25,20 @@ test("roll uses every die once", () => {
 
 test("playable boards are balanced and have plenty of words", () => {
   const all = [...words, ...newWords];
-  assert.ok(!Boggle.isBalanced("e e t s e e a r o n i l d u g c".split(" "))); // cluster of Es
-  assert.ok(!Boggle.isBalanced("t e e s a r o n i l d u g c h m".split(" "))); // Es touching
-  assert.ok(!Boggle.isBalanced("t r s n b c d f g h k l a e i o".split(" "))); // too few vowels
+  const balanced = (text) => Boggle.isBalanced(text.split(" "));
+  assert.ok(balanced("t e e s a r o n i l d u g c h m")); // one EE
+  assert.ok(balanced("t e e s a r o n i l l u g c h m")); // EE and LL
+  assert.ok(!balanced("t e e s a r o s i l l u g c h m")); // EE, SS and LL
+  assert.ok(!balanced("t e e e a r o n i l d u g c h m")); // three Es in a row
+  assert.ok(!balanced("t u u s a r o n i l d e g c h m")); // UU
+  assert.ok(!balanced("e t e s a r o n e l d u g c h e")); // four Es
+  assert.ok(!balanced("t r s n b c d f g h k l a e i o")); // too few vowels
   for (let n = 0; n < 40; n++) {
     const b = Boggle.rollPlayable(all);
-    const most = Math.max(...b.filter((f) => f !== "e").map((f) => b.filter((g) => g === f).length));
-    assert.ok(most <= 2);
-    assert.ok(b.filter((f) => f === "e").length <= 3);
-    b.forEach((f, i) => Boggle.NEIGHBORS[i].forEach((j) => assert.notStrictEqual(b[j], f)));
-    assert.ok(Boggle.solve(b, all).length >= 80);
+    assert.ok(Boggle.isBalanced(b));
+    const found = Boggle.solve(b, all);
+    assert.ok(found.length >= 80 && found.length <= 150, String(found.length));
+    assert.ok(found[0].length >= 7);
   }
 });
 

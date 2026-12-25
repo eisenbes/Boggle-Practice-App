@@ -3,9 +3,16 @@ var Boggle = (function () {
   const SIZE = 4;
   const MIN_LENGTH = 3;
 
-  // The fewest words a board may hold. Raise it for easier boards. An unscreened
-  // shake typically has about 57.
+  // What makes a board fun: enough words, but not so many that it's easy, and
+  // at least one long word to hunt for. An unscreened shake typically has 57.
   const MIN_WORDS = 80;
+  const MAX_WORDS = 150;
+  const LONG_WORD = 7;
+
+  // Double letters are welcome where words use them (so not AA or UU), up to
+  // this many touching pairs on a board.
+  const MAX_PAIRS = 2;
+  const DOUBLES = "bcdefglmnoprst";
 
   // The 16 dice of the modern (1987 onwards) 4x4 set. Q is always "Qu".
   const DICE = [
@@ -43,23 +50,34 @@ var Boggle = (function () {
     });
   }
 
-  // No letter piles up, no letter sits next to itself, and there are enough
-  // vowels to work with but not a flood of them.
+  // For each tile, how many tiles touching it have the same letter.
+  function twins(board) {
+    return board.map((face, tile) => NEIGHBORS[tile].filter((n) => board[n] === face).length);
+  }
+
+  // No letter piles up, doubles are few and useful, and there are enough vowels
+  // to work with but not a flood of them.
   function isBalanced(board) {
     const counts = {};
     for (const face of board) counts[face] = (counts[face] || 0) + 1;
     const vowels = board.filter((face) => "aeiou".includes(face)).length;
+    const touching = twins(board);
     return Object.keys(counts).every((face) => counts[face] <= (face === "e" ? 3 : 2))
       && vowels >= 5 && vowels <= 7
-      && board.every((face, tile) => NEIGHBORS[tile].every((n) => board[n] !== face));
+      && touching.every((n, tile) => n === 0 || (n === 1 && DOUBLES.includes(board[tile])))
+      && touching.filter((n) => n > 0).length / 2 <= MAX_PAIRS;
   }
 
-  // Shake until the board is balanced and has plenty of words. That takes about
-  // 45 shakes, nearly all rejected by the quick balance check.
+  function isFun(found) {
+    return found.length >= MIN_WORDS && found.length <= MAX_WORDS && found[0].length >= LONG_WORD;
+  }
+
+  // Shake until the board passes both checks. That takes about 25 shakes, most
+  // of them rejected by the quick balance check.
   function rollPlayable(words, random = Math.random) {
     let board;
     do board = roll(random);
-    while (!isBalanced(board) || solve(board, words).length < MIN_WORDS);
+    while (!isBalanced(board) || !isFun(solve(board, words)));
     return board;
   }
 
@@ -107,7 +125,7 @@ var Boggle = (function () {
     return words.reduce((sum, word) => sum + score(word), 0);
   }
 
-  return { SIZE, MIN_LENGTH, MIN_WORDS, DICE, LETTER_VALUES, NEIGHBORS, roll, isBalanced, rollPlayable, findPath, solve, score, total };
+  return { SIZE, MIN_LENGTH, DICE, LETTER_VALUES, NEIGHBORS, roll, isBalanced, rollPlayable, findPath, solve, score, total };
 })();
 
 if (typeof module !== "undefined") module.exports = Boggle;
